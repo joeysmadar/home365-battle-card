@@ -518,17 +518,82 @@
     color: white;
   }
 
+
+  /* SEARCH BAR */
+  .search-wrap { margin: 24px 32px 0; }
+  .search-box {
+    display:flex; align-items:center; gap:14px; background:white; border:2px solid var(--border);
+    border-radius:14px; padding:6px 10px 6px 22px; box-shadow: var(--shadow); transition: border-color .2s;
+  }
+  .search-box:focus-within { border-color: var(--pink); }
+  .search-box .s-icon { font-size:20px; }
+  .search-box input {
+    flex:1; border:none; outline:none; font-family:'DM Sans',sans-serif; font-size:17px;
+    padding:14px 0; color:var(--navy); background:transparent;
+  }
+  .search-box input::placeholder { color: rgba(26,43,74,0.35); }
+  .search-hint { font-size:11px; color:rgba(26,43,74,0.4); margin:8px 4px 0; letter-spacing:.3px; }
+
+  /* SEARCH RESULTS */
+  .search-results { margin: 14px 32px 0; display:none; }
+  .search-results.show { display:block; }
+  .sr-item {
+    background:white; border:1.5px solid var(--border); border-radius:12px; padding:16px 20px;
+    margin-bottom:10px; cursor:pointer; display:flex; align-items:center; gap:14px; transition: all .15s;
+  }
+  .sr-item:hover { border-color: var(--pink); box-shadow: var(--shadow); }
+  .sr-cat { font-size:11px; font-weight:600; padding:4px 10px; border-radius:99px; background:var(--light-pink); color:var(--pink); white-space:nowrap; }
+  .sr-q { font-size:14.5px; font-weight:500; color:var(--navy); }
+  .sr-none { padding:18px 22px; color:rgba(26,43,74,.5); font-size:14px; background:white; border-radius:12px; border:1.5px dashed var(--border); }
+
+  /* BIG CATEGORY TILES */
+  .tiles-label { margin: 26px 32px 12px; font-size:11px; text-transform:uppercase; letter-spacing:2px; color:rgba(26,43,74,.45); font-weight:600; }
+  .tile-grid {
+    margin: 0 32px; display:grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap:14px;
+  }
+  .tile {
+    background:white; border:2px solid var(--border); border-radius:16px; padding:20px 22px;
+    cursor:pointer; transition: all .16s; position:relative; border-left-width:6px;
+  }
+  .tile:hover { transform: translateY(-2px); box-shadow: var(--shadow); }
+  .tile.active { border-color: var(--pink); border-left-color: var(--pink); box-shadow: var(--shadow); }
+  .tile .t-top { display:flex; align-items:center; gap:12px; margin-bottom:8px; }
+  .tile .t-icon { font-size:30px; }
+  .tile .t-name { font-size:17px; font-weight:600; color:var(--navy); line-height:1.2; }
+  .tile .t-quote { font-size:13px; color:rgba(26,43,74,.55); font-style:italic; line-height:1.45; }
+  .tile .t-count {
+    position:absolute; top:14px; right:14px; font-size:11px; font-weight:700;
+    background:var(--light-navy); color:var(--navy); padding:3px 9px; border-radius:99px;
+  }
+  .tile.active .t-count { background: var(--light-pink); color: var(--pink); }
+  .tile .t-check {
+    position:absolute; bottom:14px; right:14px; width:18px; height:18px; border-radius:99px;
+    border:1.5px solid var(--border); font-size:10px; color:transparent;
+    display:flex; align-items:center; justify-content:center;
+  }
+  .tile.reviewed .t-check { background:var(--teal); border-color:var(--teal); color:white; }
+  .tile[data-accent="0"] { border-left-color:#E76F51; } .tile[data-accent="1"] { border-left-color:#F4A261; }
+  .tile[data-accent="2"] { border-left-color:#2A9D8F; } .tile[data-accent="3"] { border-left-color:#457B9D; }
+  .tile[data-accent="4"] { border-left-color:#8E7DBE; } .tile[data-accent="5"] { border-left-color:#BC6C25; }
+  .tile[data-accent="6"] { border-left-color:#E63946; }
+  .tile.active[data-accent] { border-left-color: var(--pink); }
+
+  @media (max-width: 768px) {
+    .search-wrap, .search-results, .tiles-label, .tile-grid { margin-left:16px; margin-right:16px; }
+    .tile-grid { grid-template-columns: 1fr 1fr; }
+  }
+
   /* PRINT */
   @media print {
     .header { position: static; }
-    .sidebar { display: none; }
+    .tile-grid, .search-wrap, .search-results { display: none; }
     .category { display: block !important; }
     .objection-answer { display: block !important; }
   }
 
   @media (max-width: 768px) {
     .main { flex-direction: column; }
-    .sidebar { width: 100%; position: static; }
+    
     .stat-grid { grid-template-columns: 1fr 1fr; }
     .header { padding: 16px 20px; }
     .opener-banner { margin: 16px; padding: 20px; }
@@ -559,60 +624,64 @@
   <div class="opener-text">"Before I pitch you anything — have you looked into us online or heard anything from other owners? I'd rather we address whatever you've seen right now, rather than have it sit in the back of your mind. I want to earn your trust on the hard stuff first."</div>
 </div>
 
-<div class="main">
-  <div class="sidebar">
-    <div class="sidebar-label">7 Complaint Categories</div>
 
-    <div class="nav-item active" onclick="showCat(0, this)" data-cat="0">
-      <span class="nav-icon">🏚️</span>
-      <span class="nav-text">Vacancy & Fees</span>
-      <span class="nav-count">3</span>
-      <span class="nav-check">✓</span>
-    </div>
-
-    <div class="nav-item" onclick="showCat(1, this)" data-cat="1">
-      <span class="nav-icon">💸</span>
-      <span class="nav-text">Fee Opacity</span>
-      <span class="nav-count">4</span>
-      <span class="nav-check">✓</span>
-    </div>
-
-    <div class="nav-item" onclick="showCat(2, this)" data-cat="2">
-      <span class="nav-icon">🔇</span>
-      <span class="nav-text">Communication</span>
-      <span class="nav-count">4</span>
-      <span class="nav-check">✓</span>
-    </div>
-
-    <div class="nav-item" onclick="showCat(3, this)" data-cat="3">
-      <span class="nav-icon">🔧</span>
-      <span class="nav-text">Maintenance</span>
-      <span class="nav-count">4</span>
-      <span class="nav-check">✓</span>
-    </div>
-
-    <div class="nav-item" onclick="showCat(4, this)" data-cat="4">
-      <span class="nav-icon">📋</span>
-      <span class="nav-text">Long Contracts</span>
-      <span class="nav-count">3</span>
-      <span class="nav-check">✓</span>
-    </div>
-
-    <div class="nav-item" onclick="showCat(5, this)" data-cat="5">
-      <span class="nav-icon">📉</span>
-      <span class="nav-text">Growth via Acquisitions</span>
-      <span class="nav-count">2</span>
-      <span class="nav-check">✓</span>
-    </div>
-
-    <div class="nav-item" onclick="showCat(6, this)" data-cat="6">
-      <span class="nav-icon">💰</span>
-      <span class="nav-text">No Service / Collections</span>
-      <span class="nav-count">1</span>
-      <span class="nav-check">✓</span>
-    </div>
+<div class="search-wrap">
+  <div class="search-box">
+    <span class="s-icon">🔎</span>
+    <input id="searchInput" type="text" placeholder="Type what the owner just said… e.g. 'vacant', 'fees', 'nobody answers', 'contract'" autocomplete="off">
   </div>
+  <div class="search-hint">Search all 21 objections instantly — or pick a category below</div>
+</div>
+<div class="search-results" id="searchResults"></div>
 
+<div class="tiles-label">Pick the complaint you're hearing</div>
+<div class="tile-grid" id="tileGrid">
+  <div class="tile active" data-cat="0" data-accent="0" onclick="showCat(0, this)">
+    <span class="t-count">3</span>
+    <div class="t-top"><span class="t-icon">🏚️</span><span class="t-name">Vacancy &amp; Fees</span></div>
+    <div class="t-quote">"You charge me while it sits empty"</div>
+    <span class="t-check">✓</span>
+  </div>
+  <div class="tile" data-cat="1" data-accent="1" onclick="showCat(1, this)">
+    <span class="t-count">4</span>
+    <div class="t-top"><span class="t-icon">💸</span><span class="t-name">Fee Opacity</span></div>
+    <div class="t-quote">"The contract doesn't match the pitch"</div>
+    <span class="t-check">✓</span>
+  </div>
+  <div class="tile" data-cat="2" data-accent="2" onclick="showCat(2, this)">
+    <span class="t-count">4</span>
+    <div class="t-top"><span class="t-icon">🔇</span><span class="t-name">Communication</span></div>
+    <div class="t-quote">"Nobody answers after you sign"</div>
+    <span class="t-check">✓</span>
+  </div>
+  <div class="tile" data-cat="3" data-accent="3" onclick="showCat(3, this)">
+    <span class="t-count">4</span>
+    <div class="t-top"><span class="t-icon">🔧</span><span class="t-name">Maintenance</span></div>
+    <div class="t-quote">"Inflated repairs, unvetted contractors"</div>
+    <span class="t-check">✓</span>
+  </div>
+  <div class="tile" data-cat="4" data-accent="4" onclick="showCat(4, this)">
+    <span class="t-count">3</span>
+    <div class="t-top"><span class="t-icon">📋</span><span class="t-name">Long Contracts</span></div>
+    <div class="t-quote">"I'll get locked in and can't leave"</div>
+    <span class="t-check">✓</span>
+  </div>
+  <div class="tile" data-cat="5" data-accent="5" onclick="showCat(5, this)">
+    <span class="t-count">2</span>
+    <div class="t-top"><span class="t-icon">📉</span><span class="t-name">Acquisitions</span></div>
+    <div class="t-quote">"You bought scale, not quality"</div>
+    <span class="t-check">✓</span>
+  </div>
+  <div class="tile" data-cat="6" data-accent="6" onclick="showCat(6, this)">
+    <span class="t-count">1</span>
+    <div class="t-top"><span class="t-icon">💰</span><span class="t-name">Collections</span></div>
+    <div class="t-quote">"Billed me with no service rendered"</div>
+    <span class="t-check">✓</span>
+  </div>
+</div>
+
+<div class="main">
+  
   <div class="content">
 
     <!-- CAT 0: Vacancy -->
@@ -1047,26 +1116,24 @@
 
 <script>
   const reviewedCats = new Set();
+  const TOTAL = 7;
 
   function showCat(index, el) {
+    document.getElementById('searchInput').value = '';
+    document.getElementById('searchResults').classList.remove('show');
     document.querySelectorAll('.category').forEach(c => c.classList.remove('active'));
-    document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+    document.querySelectorAll('.tile').forEach(t => t.classList.remove('active'));
     document.getElementById('cat-' + index).classList.add('active');
-    el.classList.add('active');
-
-    // mark reviewed
+    const tile = el || document.querySelector('.tile[data-cat="' + index + '"]');
+    tile.classList.add('active');
     reviewedCats.add(index);
-    el.classList.add('reviewed');
-
-    // update progress
-    const total = 7;
-    const pct = (reviewedCats.size / total) * 100;
-    document.getElementById('progressBar').style.width = pct + '%';
+    tile.classList.add('reviewed');
+    document.getElementById('progressBar').style.width = (reviewedCats.size / TOTAL * 100) + '%';
+    document.querySelector('.main').scrollIntoView({behavior:'smooth', block:'start'});
   }
 
   function toggleObj(row) {
     const wasOpen = row.classList.contains('open');
-    // close all in same category
     row.closest('.category').querySelectorAll('.objection-row').forEach(r => r.classList.remove('open'));
     if (!wasOpen) row.classList.add('open');
   }
@@ -1077,17 +1144,50 @@
     navigator.clipboard.writeText(text).then(() => {
       btn.classList.add('copied');
       btn.innerText = '✓ Copied!';
-      setTimeout(() => {
-        btn.classList.remove('copied');
-        btn.innerText = '📋 Copy response';
-      }, 2000);
+      setTimeout(() => { btn.classList.remove('copied'); btn.innerText = '📋 Copy response'; }, 2000);
     });
   }
 
-  // mark first cat reviewed on load
+  const INDEX = [];
+  document.querySelectorAll('.category').forEach(cat => {
+    const catIdx = parseInt(cat.id.replace('cat-',''));
+    const catName = cat.querySelector('.cat-meta h2').innerText;
+    cat.querySelectorAll('.objection-row').forEach(row => {
+      INDEX.push({
+        q: row.querySelector('.objection-q').innerText,
+        a: row.querySelector('.answer-text').innerText,
+        catIdx, catName, row
+      });
+    });
+  });
+
+  const input = document.getElementById('searchInput');
+  const resultsEl = document.getElementById('searchResults');
+  input.addEventListener('input', () => {
+    const q = input.value.trim().toLowerCase();
+    if (q.length < 2) { resultsEl.classList.remove('show'); resultsEl.innerHTML=''; return; }
+    const hits = INDEX.filter(it => it.q.toLowerCase().includes(q) || it.a.toLowerCase().includes(q) || it.catName.toLowerCase().includes(q));
+    resultsEl.innerHTML = hits.length
+      ? hits.map(it => '<div class="sr-item" onclick="openHit(' + INDEX.indexOf(it) + ')"><span class="sr-cat">' + it.catName + '</span><span class="sr-q">' + it.q + '</span></div>').join('')
+      : '<div class="sr-none">No match — try a shorter keyword (e.g. "vacant", "fee", "contract", "repair")</div>';
+    resultsEl.classList.add('show');
+  });
+
+  function openHit(i) {
+    const it = INDEX[i];
+    showCat(it.catIdx);
+    it.row.closest('.category').querySelectorAll('.objection-row').forEach(r => r.classList.remove('open'));
+    it.row.classList.add('open');
+    setTimeout(() => it.row.scrollIntoView({behavior:'smooth', block:'center'}), 150);
+  }
+
+  document.addEventListener('keydown', e => {
+    if (e.key === '/' && document.activeElement !== input) { e.preventDefault(); input.focus(); }
+  });
+
   reviewedCats.add(0);
-  document.querySelector('[data-cat="0"]').classList.add('reviewed');
-  document.getElementById('progressBar').style.width = (1/7*100) + '%';
+  document.querySelector('.tile[data-cat="0"]').classList.add('reviewed');
+  document.getElementById('progressBar').style.width = (1/TOTAL*100) + '%';
 </script>
 </body>
 </html>

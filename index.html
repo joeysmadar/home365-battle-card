@@ -1,0 +1,1093 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Home365 Reputation Battle Card</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --pink: #E8437A;
+    --navy: #1A2B4A;
+    --teal: #2A9D8F;
+    --cream: #FDF8F4;
+    --gold: #F4A261;
+    --light-pink: #fce8ef;
+    --light-navy: #e8edf5;
+    --border: rgba(26,43,74,0.12);
+    --shadow: 0 4px 24px rgba(26,43,74,0.10);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--navy);
+    min-height: 100vh;
+  }
+
+  /* HEADER */
+  .header {
+    background: var(--navy);
+    padding: 28px 40px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 20px rgba(0,0,0,0.18);
+  }
+
+  .header-left { display: flex; align-items: center; gap: 16px; }
+
+  .logo-badge {
+    background: var(--pink);
+    color: white;
+    font-family: 'DM Serif Display', serif;
+    font-size: 18px;
+    padding: 8px 14px;
+    border-radius: 6px;
+    letter-spacing: 0.5px;
+  }
+
+  .header-title {
+    color: white;
+  }
+
+  .header-title h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 20px;
+    font-weight: 400;
+    line-height: 1.2;
+  }
+
+  .header-title p {
+    font-size: 12px;
+    color: rgba(255,255,255,0.55);
+    font-weight: 300;
+    margin-top: 2px;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+  }
+
+  .header-right {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .progress-label {
+    font-size: 12px;
+    color: rgba(255,255,255,0.5);
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+  }
+
+  .progress-bar-wrap {
+    width: 120px;
+    height: 4px;
+    background: rgba(255,255,255,0.15);
+    border-radius: 99px;
+    overflow: hidden;
+  }
+
+  .progress-bar-fill {
+    height: 100%;
+    background: var(--pink);
+    border-radius: 99px;
+    transition: width 0.4s ease;
+    width: 0%;
+  }
+
+  /* OPENER BANNER */
+  .opener-banner {
+    background: linear-gradient(135deg, var(--navy) 0%, #2d4a7a 100%);
+    margin: 24px 32px 0;
+    border-radius: 14px;
+    padding: 28px 36px;
+    border-left: 5px solid var(--pink);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .opener-banner::before {
+    content: '"';
+    font-family: 'DM Serif Display', serif;
+    font-size: 200px;
+    color: rgba(255,255,255,0.04);
+    position: absolute;
+    top: -40px;
+    right: 30px;
+    line-height: 1;
+  }
+
+  .opener-label {
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: var(--pink);
+    font-weight: 600;
+    margin-bottom: 10px;
+  }
+
+  .opener-text {
+    font-family: 'DM Serif Display', serif;
+    font-size: 18px;
+    color: white;
+    font-style: italic;
+    line-height: 1.6;
+    max-width: 820px;
+  }
+
+  /* MAIN LAYOUT */
+  .main {
+    padding: 28px 32px 60px;
+    display: flex;
+    gap: 24px;
+    align-items: flex-start;
+  }
+
+  /* SIDEBAR NAV */
+  .sidebar {
+    width: 230px;
+    flex-shrink: 0;
+    position: sticky;
+    top: 90px;
+  }
+
+  .sidebar-label {
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: rgba(26,43,74,0.4);
+    font-weight: 600;
+    margin-bottom: 12px;
+    padding-left: 4px;
+  }
+
+  .nav-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 14px;
+    border-radius: 8px;
+    cursor: pointer;
+    margin-bottom: 4px;
+    transition: all 0.18s;
+    border: 1.5px solid transparent;
+    text-decoration: none;
+    color: var(--navy);
+  }
+
+  .nav-item:hover {
+    background: white;
+    border-color: var(--border);
+  }
+
+  .nav-item.active {
+    background: white;
+    border-color: var(--pink);
+    box-shadow: var(--shadow);
+  }
+
+  .nav-icon {
+    font-size: 18px;
+    width: 24px;
+    text-align: center;
+    flex-shrink: 0;
+  }
+
+  .nav-text {
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 1.3;
+  }
+
+  .nav-count {
+    margin-left: auto;
+    font-size: 10px;
+    background: var(--light-navy);
+    color: var(--navy);
+    padding: 2px 7px;
+    border-radius: 99px;
+    font-weight: 600;
+  }
+
+  .nav-item.active .nav-count {
+    background: var(--light-pink);
+    color: var(--pink);
+  }
+
+  /* CONTENT AREA */
+  .content {
+    flex: 1;
+    min-width: 0;
+  }
+
+  /* CATEGORY CARD */
+  .category {
+    display: none;
+    animation: fadeUp 0.3s ease;
+  }
+
+  .category.active {
+    display: block;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .cat-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    margin-bottom: 20px;
+  }
+
+  .cat-icon-big {
+    font-size: 36px;
+    width: 60px;
+    height: 60px;
+    background: white;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: var(--shadow);
+    flex-shrink: 0;
+  }
+
+  .cat-meta h2 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 26px;
+    font-weight: 400;
+    line-height: 1.2;
+    color: var(--navy);
+  }
+
+  .cat-meta p {
+    font-size: 13px;
+    color: rgba(26,43,74,0.55);
+    margin-top: 4px;
+    font-weight: 300;
+  }
+
+  /* SOURCE TAGS */
+  .source-tags {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+  }
+
+  .source-tag {
+    font-size: 11px;
+    padding: 3px 10px;
+    border-radius: 99px;
+    font-weight: 500;
+    border: 1px solid var(--border);
+    color: rgba(26,43,74,0.6);
+    background: white;
+  }
+
+  /* PROACTIVE MOVE */
+  .proactive-box {
+    background: var(--navy);
+    border-radius: 12px;
+    padding: 20px 24px;
+    margin-bottom: 20px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .proactive-box::after {
+    content: 'SAY THIS FIRST';
+    position: absolute;
+    top: 14px;
+    right: 20px;
+    font-size: 9px;
+    letter-spacing: 2px;
+    font-weight: 700;
+    color: var(--pink);
+  }
+
+  .proactive-box .p-label {
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: var(--teal);
+    font-weight: 600;
+    margin-bottom: 10px;
+  }
+
+  .proactive-box .p-text {
+    font-family: 'DM Serif Display', serif;
+    font-style: italic;
+    color: white;
+    font-size: 15px;
+    line-height: 1.65;
+  }
+
+  /* OBJECTION TABLE */
+  .objections-label {
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: rgba(26,43,74,0.4);
+    font-weight: 600;
+    margin-bottom: 12px;
+  }
+
+  .objection-row {
+    background: white;
+    border-radius: 12px;
+    margin-bottom: 12px;
+    border: 1.5px solid var(--border);
+    overflow: hidden;
+    transition: box-shadow 0.18s;
+  }
+
+  .objection-row:hover {
+    box-shadow: var(--shadow);
+  }
+
+  .objection-trigger {
+    width: 100%;
+    text-align: left;
+    background: none;
+    border: none;
+    padding: 16px 20px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    font-family: 'DM Sans', sans-serif;
+  }
+
+  .objection-q {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--navy);
+    flex: 1;
+    text-align: left;
+    line-height: 1.4;
+  }
+
+  .objection-q::before {
+    content: '"';
+    color: var(--pink);
+    font-family: 'DM Serif Display', serif;
+    font-size: 18px;
+    margin-right: 3px;
+  }
+
+  .obj-chevron {
+    font-size: 18px;
+    color: var(--pink);
+    transition: transform 0.25s;
+    flex-shrink: 0;
+  }
+
+  .objection-row.open .obj-chevron {
+    transform: rotate(180deg);
+  }
+
+  .objection-answer {
+    display: none;
+    padding: 0 20px 18px 20px;
+    border-top: 1px solid var(--border);
+  }
+
+  .objection-row.open .objection-answer {
+    display: block;
+    animation: fadeUp 0.2s ease;
+  }
+
+  .answer-label {
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: var(--teal);
+    font-weight: 600;
+    margin: 14px 0 8px;
+  }
+
+  .answer-text {
+    font-size: 14px;
+    line-height: 1.7;
+    color: rgba(26,43,74,0.8);
+    background: var(--cream);
+    padding: 14px 16px;
+    border-radius: 8px;
+    border-left: 3px solid var(--teal);
+  }
+
+  /* COPY BUTTON */
+  .copy-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 10px;
+    padding: 6px 14px;
+    border-radius: 6px;
+    border: 1.5px solid var(--border);
+    background: white;
+    font-size: 12px;
+    font-family: 'DM Sans', sans-serif;
+    color: rgba(26,43,74,0.6);
+    cursor: pointer;
+    transition: all 0.18s;
+  }
+
+  .copy-btn:hover {
+    border-color: var(--teal);
+    color: var(--teal);
+  }
+
+  .copy-btn.copied {
+    border-color: var(--teal);
+    color: var(--teal);
+    background: rgba(42,157,143,0.07);
+  }
+
+  /* QUICK REF FOOTER */
+  .quick-ref {
+    background: white;
+    border-radius: 14px;
+    padding: 22px 28px;
+    margin-top: 24px;
+    border: 1.5px solid var(--border);
+  }
+
+  .quick-ref h3 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 18px;
+    margin-bottom: 14px;
+    color: var(--navy);
+  }
+
+  .stat-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+  }
+
+  .stat-box {
+    background: var(--cream);
+    border-radius: 10px;
+    padding: 14px 16px;
+    border: 1px solid var(--border);
+  }
+
+  .stat-num {
+    font-family: 'DM Serif Display', serif;
+    font-size: 28px;
+    color: var(--pink);
+    line-height: 1;
+  }
+
+  .stat-label {
+    font-size: 12px;
+    color: rgba(26,43,74,0.55);
+    margin-top: 4px;
+    line-height: 1.4;
+  }
+
+  /* REVIEWED CHECKMARKS */
+  .nav-check {
+    width: 16px;
+    height: 16px;
+    border-radius: 99px;
+    border: 1.5px solid var(--border);
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 9px;
+    color: transparent;
+    transition: all 0.2s;
+  }
+
+  .nav-item.reviewed .nav-check {
+    background: var(--teal);
+    border-color: var(--teal);
+    color: white;
+  }
+
+  /* PRINT */
+  @media print {
+    .header { position: static; }
+    .sidebar { display: none; }
+    .category { display: block !important; }
+    .objection-answer { display: block !important; }
+  }
+
+  @media (max-width: 768px) {
+    .main { flex-direction: column; }
+    .sidebar { width: 100%; position: static; }
+    .stat-grid { grid-template-columns: 1fr 1fr; }
+    .header { padding: 16px 20px; }
+    .opener-banner { margin: 16px; padding: 20px; }
+    .main { padding: 16px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-left">
+    <div class="logo-badge">H365</div>
+    <div class="header-title">
+      <h1>Reputation Battle Card</h1>
+      <p>Owner Objection Handling · Sales Team Reference</p>
+    </div>
+  </div>
+  <div class="header-right">
+    <span class="progress-label">Progress</span>
+    <div class="progress-bar-wrap">
+      <div class="progress-bar-fill" id="progressBar"></div>
+    </div>
+  </div>
+</div>
+
+<div class="opener-banner">
+  <div class="opener-label">🎯 Universal Call Opener — Use This Before Any Pitch</div>
+  <div class="opener-text">"Before I pitch you anything — have you looked into us online or heard anything from other owners? I'd rather we address whatever you've seen right now, rather than have it sit in the back of your mind. I want to earn your trust on the hard stuff first."</div>
+</div>
+
+<div class="main">
+  <div class="sidebar">
+    <div class="sidebar-label">7 Complaint Categories</div>
+
+    <div class="nav-item active" onclick="showCat(0, this)" data-cat="0">
+      <span class="nav-icon">🏚️</span>
+      <span class="nav-text">Vacancy & Fees</span>
+      <span class="nav-count">3</span>
+      <span class="nav-check">✓</span>
+    </div>
+
+    <div class="nav-item" onclick="showCat(1, this)" data-cat="1">
+      <span class="nav-icon">💸</span>
+      <span class="nav-text">Fee Opacity</span>
+      <span class="nav-count">4</span>
+      <span class="nav-check">✓</span>
+    </div>
+
+    <div class="nav-item" onclick="showCat(2, this)" data-cat="2">
+      <span class="nav-icon">🔇</span>
+      <span class="nav-text">Communication</span>
+      <span class="nav-count">4</span>
+      <span class="nav-check">✓</span>
+    </div>
+
+    <div class="nav-item" onclick="showCat(3, this)" data-cat="3">
+      <span class="nav-icon">🔧</span>
+      <span class="nav-text">Maintenance</span>
+      <span class="nav-count">4</span>
+      <span class="nav-check">✓</span>
+    </div>
+
+    <div class="nav-item" onclick="showCat(4, this)" data-cat="4">
+      <span class="nav-icon">📋</span>
+      <span class="nav-text">Long Contracts</span>
+      <span class="nav-count">3</span>
+      <span class="nav-check">✓</span>
+    </div>
+
+    <div class="nav-item" onclick="showCat(5, this)" data-cat="5">
+      <span class="nav-icon">📉</span>
+      <span class="nav-text">Growth via Acquisitions</span>
+      <span class="nav-count">2</span>
+      <span class="nav-check">✓</span>
+    </div>
+
+    <div class="nav-item" onclick="showCat(6, this)" data-cat="6">
+      <span class="nav-icon">💰</span>
+      <span class="nav-text">No Service / Collections</span>
+      <span class="nav-count">1</span>
+      <span class="nav-check">✓</span>
+    </div>
+  </div>
+
+  <div class="content">
+
+    <!-- CAT 0: Vacancy -->
+    <div class="category active" id="cat-0">
+      <div class="cat-header">
+        <div class="cat-icon-big">🏚️</div>
+        <div class="cat-meta">
+          <h2>Vacancy & Ongoing Fees</h2>
+          <p>Owners feel charged while property sits empty — the #1 emotional complaint</p>
+        </div>
+      </div>
+      <div class="source-tags">
+        <span class="source-tag">Real Estate Bees</span>
+        <span class="source-tag">Trustpilot</span>
+        <span class="source-tag">BBB</span>
+      </div>
+      <div class="proactive-box">
+        <div class="p-label">⚡ Proactive Move — Raise This Before They Do</div>
+        <div class="p-text">"A question I get from a lot of owners is 'what happens if my property sits vacant?' I want to be upfront about how we handle that — it's one of the biggest pain points with traditional PM companies. Let me walk you through our approach..."</div>
+      </div>
+      <div class="objections-label">Objection Responses</div>
+
+      <div class="objection-row" onclick="toggleObj(this)">
+        <button class="objection-trigger">
+          <span class="objection-q">I heard you charge fees even when the property is vacant</span>
+          <span class="obj-chevron">⌄</span>
+        </button>
+        <div class="objection-answer">
+          <div class="answer-label">Your Response</div>
+          <div class="answer-text">That's a fair concern and it comes up often. Under our Profit Protect plan, you're actually guaranteed rent even during vacancies — the whole point is that you're not exposed to that income gap. Let me show you exactly how the coverage works so you can see what you'd be protected against in a real scenario.</div>
+          <button class="copy-btn" onclick="copyText(this, event)">📋 Copy response</button>
+        </div>
+      </div>
+
+      <div class="objection-row" onclick="toggleObj(this)">
+        <button class="objection-trigger">
+          <span class="objection-q">A friend told me their property sat empty for months with you</span>
+          <span class="obj-chevron">⌄</span>
+        </button>
+        <div class="objection-answer">
+          <div class="answer-label">Your Response</div>
+          <div class="answer-text">I appreciate you sharing that. Vacancy performance does vary by market and plan, and I won't pretend every experience has been perfect across the board. What I can do is show you our current average days-to-lease for this market and walk you through exactly what our leasing team does differently — we list across 35 platforms and have a dedicated leasing rep on your property.</div>
+          <button class="copy-btn" onclick="copyText(this, event)">📋 Copy response</button>
+        </div>
+      </div>
+
+      <div class="objection-row" onclick="toggleObj(this)">
+        <button class="objection-trigger">
+          <span class="objection-q">What's stopping that from happening to me?</span>
+          <span class="obj-chevron">⌄</span>
+        </button>
+        <div class="objection-answer">
+          <div class="answer-label">Your Response</div>
+          <div class="answer-text">That's exactly the right question to ask before signing with anyone. Here's what's different: a dedicated leasing rep, 35-platform marketing coverage, and a rent guarantee that kicks in if the unit sits beyond the defined threshold. Would it help to walk through a scenario with your specific property so you can see the numbers?</div>
+          <button class="copy-btn" onclick="copyText(this, event)">📋 Copy response</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- CAT 1: Fees -->
+    <div class="category" id="cat-1">
+      <div class="cat-header">
+        <div class="cat-icon-big">💸</div>
+        <div class="cat-meta">
+          <h2>Fee Opacity & Contract Mismatch</h2>
+          <p>Phone pitch doesn't match the written agreement — a trust-killer</p>
+        </div>
+      </div>
+      <div class="source-tags">
+        <span class="source-tag">BiggerPockets</span>
+        <span class="source-tag">Trustpilot</span>
+        <span class="source-tag">Yelp</span>
+      </div>
+      <div class="proactive-box">
+        <div class="p-label">⚡ Proactive Move — Raise This Before They Do</div>
+        <div class="p-text">"I want to be completely transparent on pricing, because I know some owners have had experiences where the phone pitch didn't match the contract. So let me walk you through what's actually included and what isn't — no surprises from me."</div>
+      </div>
+      <div class="objections-label">Objection Responses</div>
+
+      <div class="objection-row" onclick="toggleObj(this)">
+        <button class="objection-trigger">
+          <span class="objection-q">I've read that your contract has exclusions that weren't mentioned on the call</span>
+          <span class="obj-chevron">⌄</span>
+        </button>
+        <div class="objection-answer">
+          <div class="answer-label">Your Response</div>
+          <div class="answer-text">You did your homework — good. Yes, any management agreement has exclusions — roof replacements, major permits, landscaping — and I'd rather you read every line before signing than feel blindsided later. Let's go through the specific items you're concerned about right now. I'll tell you exactly where the lines are.</div>
+          <button class="copy-btn" onclick="copyText(this, event)">📋 Copy response</button>
+        </div>
+      </div>
+
+      <div class="objection-row" onclick="toggleObj(this)">
+        <button class="objection-trigger">
+          <span class="objection-q">Other companies are month-to-month. Why do you lock people in?</span>
+          <span class="obj-chevron">⌄</span>
+        </button>
+        <div class="objection-answer">
+          <div class="answer-label">Your Response</div>
+          <div class="answer-text">Because month-to-month doesn't give your property the committed attention it deserves. A PM company that can lose you anytime has less incentive to invest in proper leasing, tenant vetting, and proactive maintenance. We put real resources in upfront — the agreement reflects that. That said, we offer a 60-day free cancellation early on, which means we're confident enough in the experience to put that in writing. Does that change the calculus?</div>
+          <button class="copy-btn" onclick="copyText(this, event)">📋 Copy response</button>
+        </div>
+      </div>
+
+      <div class="objection-row" onclick="toggleObj(this)">
+        <button class="objection-trigger">
+          <span class="objection-q">What's actually covered under Profit Protect? I've seen a lot of exclusions.</span>
+          <span class="obj-chevron">⌄</span>
+        </button>
+        <div class="objection-answer">
+          <div class="answer-label">Your Response</div>
+          <div class="answer-text">Let's go through it line by line right now — I'd rather spend 10 minutes on this with you than have you find out something later. [Walk through inclusions and exclusions transparently.] The goal is that you know exactly what you're buying before you sign, not after.</div>
+          <button class="copy-btn" onclick="copyText(this, event)">📋 Copy response</button>
+        </div>
+      </div>
+
+      <div class="objection-row" onclick="toggleObj(this)">
+        <button class="objection-trigger">
+          <span class="objection-q">You quoted me one number but I saw different pricing online</span>
+          <span class="obj-chevron">⌄</span>
+        </button>
+        <div class="objection-answer">
+          <div class="answer-label">Your Response</div>
+          <div class="answer-text">Pricing varies by market and property type — I can only speak to what I'm quoting you and why. Let me put this in writing right now so you have it in black and white, not just from a call. That way there's no ambiguity going forward.</div>
+          <button class="copy-btn" onclick="copyText(this, event)">📋 Copy response</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- CAT 2: Communication -->
+    <div class="category" id="cat-2">
+      <div class="cat-header">
+        <div class="cat-icon-big">🔇</div>
+        <div class="cat-meta">
+          <h2>Communication Blackouts</h2>
+          <p>"Great during sales, then nobody answers" — the most emotionally charged complaint</p>
+        </div>
+      </div>
+      <div class="source-tags">
+        <span class="source-tag">Real Estate Bees</span>
+        <span class="source-tag">Yelp Atlanta</span>
+        <span class="source-tag">Trustpilot</span>
+      </div>
+      <div class="proactive-box">
+        <div class="p-label">⚡ Proactive Move — Raise This Before They Do</div>
+        <div class="p-text">"One of the most common frustrations with property management companies — including, I'll be honest, some reviews of us — is feeling like you get great attention during sales and then can't reach anyone. So let me tell you exactly who your point of contact will be and how communication actually works from day one..."</div>
+      </div>
+      <div class="objections-label">Objection Responses</div>
+
+      <div class="objection-row" onclick="toggleObj(this)">
+        <button class="objection-trigger">
+          <span class="objection-q">I've seen reviews saying nobody responds for weeks</span>
+          <span class="obj-chevron">⌄</span>
+        </button>
+        <div class="objection-answer">
+          <div class="answer-label">Your Response</div>
+          <div class="answer-text">That's a legitimate complaint and I won't dismiss it. What I can tell you is that you'll have a dedicated Customer Success Manager — a named person, not just a ticket queue. I can show you our response time commitments, and honestly, I'd encourage you to talk to a current owner in this market who can give you an unfiltered read. Want me to connect you?</div>
+          <button class="copy-btn" onclick="copyText(this, event)">📋 Copy response</button>
+        </div>
+      </div>
+
+      <div class="objection-row" onclick="toggleObj(this)">
+        <button class="objection-trigger">
+          <span class="objection-q">What happens if I email and nothing gets resolved?</span>
+          <span class="obj-chevron">⌄</span>
+        </button>
+        <div class="objection-answer">
+          <div class="answer-label">Your Response</div>
+          <div class="answer-text">You don't just have email. You have a named CSM, a live owner dashboard with real-time updates, and an escalation path if something falls through the cracks. And honestly — if you ever feel like you're being ignored, call me directly. I'm invested in your experience even after you sign.</div>
+          <button class="copy-btn" onclick="copyText(this, event)">📋 Copy response</button>
+        </div>
+      </div>
+
+      <div class="objection-row" onclick="toggleObj(this)">
+        <button class="objection-trigger">
+          <span class="objection-q">Your company has no physical office I can walk into</span>
+          <span class="obj-chevron">⌄</span>
+        </button>
+        <div class="objection-answer">
+          <div class="answer-label">Your Response</div>
+          <div class="answer-text">That's true — we're a tech-forward operation, which is part of how we keep costs down and provide 24/7 visibility through your owner dashboard. But I'm local, your property manager is local, and our vendors are local. The infrastructure is remote — the people managing your property are not.</div>
+          <button class="copy-btn" onclick="copyText(this, event)">📋 Copy response</button>
+        </div>
+      </div>
+
+      <div class="objection-row" onclick="toggleObj(this)">
+        <button class="objection-trigger">
+          <span class="objection-q">I don't want to deal with a ticket system for my investment property</span>
+          <span class="obj-chevron">⌄</span>
+        </button>
+        <div class="objection-answer">
+          <div class="answer-label">Your Response</div>
+          <div class="answer-text">Completely valid. Your CSM is a real person you'll communicate with directly — the portal exists to give you transparency on top of that relationship, not to replace it. Think of it as visibility into everything happening, rather than the only way to reach us.</div>
+          <button class="copy-btn" onclick="copyText(this, event)">📋 Copy response</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- CAT 3: Maintenance -->
+    <div class="category" id="cat-3">
+      <div class="cat-header">
+        <div class="cat-icon-big">🔧</div>
+        <div class="cat-meta">
+          <h2>Maintenance & Contractor Concerns</h2>
+          <p>Unlicensed contractors, inflated costs, no bids — specific and damaging</p>
+        </div>
+      </div>
+      <div class="source-tags">
+        <span class="source-tag">BBB Las Vegas</span>
+        <span class="source-tag">BBB Pennsylvania</span>
+        <span class="source-tag">Real Estate Bees</span>
+      </div>
+      <div class="proactive-box">
+        <div class="p-label">⚡ Proactive Move — Raise This Before They Do</div>
+        <div class="p-text">"Maintenance is where a lot of owners feel burned by PM companies, and I want to be upfront about this. Here's how we vet vendors and how repair authorization works for your account specifically..."</div>
+      </div>
+      <div class="objections-label">Objection Responses</div>
+
+      <div class="objection-row" onclick="toggleObj(this)">
+        <button class="objection-trigger">
+          <span class="objection-q">I read that Home365 uses unlicensed contractors</span>
+          <span class="obj-chevron">⌄</span>
+        </button>
+        <div class="objection-answer">
+          <div class="answer-label">Your Response</div>
+          <div class="answer-text">That's a serious allegation and I take it seriously. Our vendor network is supposed to be vetted and licensed — if there have been instances where that failed, that's not acceptable. What I can tell you is how the authorization process works on your account: you have visibility into every work order, and for repairs above a defined threshold, we require your approval before work starts. You have every right to question any bid.</div>
+          <button class="copy-btn" onclick="copyText(this, event)">📋 Copy response</button>
+        </div>
+      </div>
+
+      <div class="objection-row" onclick="toggleObj(this)">
+        <button class="objection-trigger">
+          <span class="objection-q">How do I know you're not inflating repair costs?</span>
+          <span class="obj-chevron">⌄</span>
+        </button>
+        <div class="objection-answer">
+          <div class="answer-label">Your Response</div>
+          <div class="answer-text">Fair question. You have access to itemized work orders through your owner dashboard, and for repairs above a certain threshold, we require your approval before work starts. You're not writing a blank check. If you ever want a second opinion on a bid, that's your right and we'll facilitate it — not fight it.</div>
+          <button class="copy-btn" onclick="copyText(this, event)">📋 Copy response</button>
+        </div>
+      </div>
+
+      <div class="objection-row" onclick="toggleObj(this)">
+        <button class="objection-trigger">
+          <span class="objection-q">I've heard you push one contractor without getting competitive bids</span>
+          <span class="obj-chevron">⌄</span>
+        </button>
+        <div class="objection-answer">
+          <div class="answer-label">Your Response</div>
+          <div class="answer-text">For standard maintenance we use vetted vendors because we've qualified them and it speeds up resolution for your tenant — that's by design. For larger scopes, owner approval is required and you can request additional bids. I'd rather set that expectation clearly now than have you feel railroaded later.</div>
+          <button class="copy-btn" onclick="copyText(this, event)">📋 Copy response</button>
+        </div>
+      </div>
+
+      <div class="objection-row" onclick="toggleObj(this)">
+        <button class="objection-trigger">
+          <span class="objection-q">It's my property — I want to approve repairs myself</span>
+          <span class="obj-chevron">⌄</span>
+        </button>
+        <div class="objection-answer">
+          <div class="answer-label">Your Response</div>
+          <div class="answer-text">Absolutely — and that control exists in your agreement. Let's make sure your authorization threshold is set where you're comfortable before you sign. Some owners want to approve everything over $200, some set it at $500. It's your investment and your call.</div>
+          <button class="copy-btn" onclick="copyText(this, event)">📋 Copy response</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- CAT 4: Contracts -->
+    <div class="category" id="cat-4">
+      <div class="cat-header">
+        <div class="cat-icon-big">📋</div>
+        <div class="cat-meta">
+          <h2>Long Contracts & No Exit</h2>
+          <p>"Sweet talked into a contract, can't get out" — a commitment anxiety trigger</p>
+        </div>
+      </div>
+      <div class="source-tags">
+        <span class="source-tag">Real Estate Bees</span>
+        <span class="source-tag">BiggerPockets</span>
+      </div>
+      <div class="proactive-box">
+        <div class="p-label">⚡ Proactive Move — Raise This Before They Do</div>
+        <div class="p-text">"Before we talk terms, I want to address something I hear from owners who've done their research — the question of contract flexibility and what happens if things don't work out. Here's how our cancellation policy actually works..."</div>
+      </div>
+      <div class="objections-label">Objection Responses</div>
+
+      <div class="objection-row" onclick="toggleObj(this)">
+        <button class="objection-trigger">
+          <span class="objection-q">Other PM companies are month-to-month. Why aren't you?</span>
+          <span class="obj-chevron">⌄</span>
+        </button>
+        <div class="objection-answer">
+          <div class="answer-label">Your Response</div>
+          <div class="answer-text">Because month-to-month doesn't give your property the committed attention it deserves. A company that can lose you anytime has less incentive to invest in quality leasing, tenant vetting, and proactive maintenance planning. We put real resources in upfront — the term reflects that investment. But we also offer a 60-day free cancellation window early on. We're confident enough in the experience to put that in writing.</div>
+          <button class="copy-btn" onclick="copyText(this, event)">📋 Copy response</button>
+        </div>
+      </div>
+
+      <div class="objection-row" onclick="toggleObj(this)">
+        <button class="objection-trigger">
+          <span class="objection-q">What if I'm unhappy and want to leave?</span>
+          <span class="obj-chevron">⌄</span>
+        </button>
+        <div class="objection-answer">
+          <div class="answer-label">Your Response</div>
+          <div class="answer-text">We have a defined offboarding process and the 60-day cancellation window. If you're genuinely unhappy after that, we'd rather work through it than hold you hostage — that's not good for anyone. What would need to be true for you to feel comfortable moving forward?</div>
+          <button class="copy-btn" onclick="copyText(this, event)">📋 Copy response</button>
+        </div>
+      </div>
+
+      <div class="objection-row" onclick="toggleObj(this)">
+        <button class="objection-trigger">
+          <span class="objection-q">I've heard people can't get out even when service was terrible</span>
+          <span class="obj-chevron">⌄</span>
+        </button>
+        <div class="objection-answer">
+          <div class="answer-label">Your Response</div>
+          <div class="answer-text">If service genuinely failed — not just a rough patch but a real systemic breakdown — that's a breach conversation. I'd rather earn your continued business than enforce a contract. My job is to make sure you never reach that point. What would "terrible" look like to you, so I know what we're being held accountable to?</div>
+          <button class="copy-btn" onclick="copyText(this, event)">📋 Copy response</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- CAT 5: Acquisitions -->
+    <div class="category" id="cat-5">
+      <div class="cat-header">
+        <div class="cat-icon-big">📉</div>
+        <div class="cat-meta">
+          <h2>Growth via Acquisitions</h2>
+          <p>"You bought your way to scale — that's not the same as being good"</p>
+        </div>
+      </div>
+      <div class="source-tags">
+        <span class="source-tag">BiggerPockets</span>
+        <span class="source-tag">Reddit</span>
+      </div>
+      <div class="proactive-box">
+        <div class="p-label">⚡ Proactive Move — Own the Growth Story</div>
+        <div class="p-text">"We've grown a lot through acquisitions and partnerships, and some owners wonder what that means for service consistency. I'd rather address that directly than let it be a lingering question..."</div>
+      </div>
+      <div class="objections-label">Objection Responses</div>
+
+      <div class="objection-row" onclick="toggleObj(this)">
+        <button class="objection-trigger">
+          <span class="objection-q">You just buy up PM companies — that's not the same as being good at it</span>
+          <span class="obj-chevron">⌄</span>
+        </button>
+        <div class="objection-answer">
+          <div class="answer-label">Your Response</div>
+          <div class="answer-text">That's a sharp observation and partially fair. We do grow through acquisitions. What we bring to each of those is standardization, technology, financial backing, and guarantees that most small PM companies can't offer on their own — rent guarantees, a live owner dashboard, AI-assisted pricing. The question isn't really how we grew. It's whether your property gets better results. Let's talk about that.</div>
+          <button class="copy-btn" onclick="copyText(this, event)">📋 Copy response</button>
+        </div>
+      </div>
+
+      <div class="objection-row" onclick="toggleObj(this)">
+        <button class="objection-trigger">
+          <span class="objection-q">How do I know my property won't fall through the cracks after onboarding?</span>
+          <span class="obj-chevron">⌄</span>
+        </button>
+        <div class="objection-answer">
+          <div class="answer-label">Your Response</div>
+          <div class="answer-text">That's the right thing to ask. Onboarding is where things can go sideways if there's no handoff structure. Here's specifically how ours works: [CSM assignment before day 1, initial property inspection, leasing launch timeline, first-30-day check-in]. There's a named person accountable from day one — not a department.</div>
+          <button class="copy-btn" onclick="copyText(this, event)">📋 Copy response</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- CAT 6: Collections -->
+    <div class="category" id="cat-6">
+      <div class="cat-header">
+        <div class="cat-icon-big">💰</div>
+        <div class="cat-meta">
+          <h2>Charged / Collected With No Service Rendered</h2>
+          <p>The most extreme complaint — ghosted then billed. Handle with full transparency.</p>
+        </div>
+      </div>
+      <div class="source-tags">
+        <span class="source-tag">Yelp Atlanta</span>
+        <span class="source-tag">Trustpilot</span>
+      </div>
+      <div class="proactive-box">
+        <div class="p-label">⚡ If This Comes Up — Address It Head-On</div>
+        <div class="p-text">"I've seen that review and I won't try to spin it. If that's what happened, it's wrong — full stop. What I can control is how we set up your account so there's zero ambiguity about what triggers fees and what you're owed if we don't deliver."</div>
+      </div>
+      <div class="objections-label">Objection Responses</div>
+
+      <div class="objection-row" onclick="toggleObj(this)">
+        <button class="objection-trigger">
+          <span class="objection-q">I read that someone got sent to collections after you did nothing for them</span>
+          <span class="obj-chevron">⌄</span>
+        </button>
+        <div class="objection-answer">
+          <div class="answer-label">Your Response</div>
+          <div class="answer-text">I can't speak to that specific case, but charging for services never rendered and then collecting on it is wrong — and not how we should operate. What I can control is making sure our agreement is completely clear on what triggers fees, what the performance timeline looks like, and what recourse you have if we don't deliver. Would you like to go through that section of the agreement together right now?</div>
+          <button class="copy-btn" onclick="copyText(this, event)">📋 Copy response</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- QUICK REF -->
+    <div class="quick-ref">
+      <h3>At a Glance — Review Sources</h3>
+      <div class="stat-grid">
+        <div class="stat-box">
+          <div class="stat-num">7</div>
+          <div class="stat-label">Distinct complaint categories identified</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num">8+</div>
+          <div class="stat-label">Review platforms covered (BBB, Trustpilot, Yelp, BiggerPockets, Reddit, REB)</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num">21</div>
+          <div class="stat-label">Objection responses in this guide</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num">#1</div>
+          <div class="stat-label">Top complaint: communication blackout after signing</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num">60</div>
+          <div class="stat-label">Day free cancellation window — use this early</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num">35</div>
+          <div class="stat-label">Listing platforms used — answer to vacancy fears</div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /content -->
+</div><!-- /main -->
+
+<script>
+  const reviewedCats = new Set();
+
+  function showCat(index, el) {
+    document.querySelectorAll('.category').forEach(c => c.classList.remove('active'));
+    document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+    document.getElementById('cat-' + index).classList.add('active');
+    el.classList.add('active');
+
+    // mark reviewed
+    reviewedCats.add(index);
+    el.classList.add('reviewed');
+
+    // update progress
+    const total = 7;
+    const pct = (reviewedCats.size / total) * 100;
+    document.getElementById('progressBar').style.width = pct + '%';
+  }
+
+  function toggleObj(row) {
+    const wasOpen = row.classList.contains('open');
+    // close all in same category
+    row.closest('.category').querySelectorAll('.objection-row').forEach(r => r.classList.remove('open'));
+    if (!wasOpen) row.classList.add('open');
+  }
+
+  function copyText(btn, e) {
+    e.stopPropagation();
+    const text = btn.previousElementSibling.innerText;
+    navigator.clipboard.writeText(text).then(() => {
+      btn.classList.add('copied');
+      btn.innerText = '✓ Copied!';
+      setTimeout(() => {
+        btn.classList.remove('copied');
+        btn.innerText = '📋 Copy response';
+      }, 2000);
+    });
+  }
+
+  // mark first cat reviewed on load
+  reviewedCats.add(0);
+  document.querySelector('[data-cat="0"]').classList.add('reviewed');
+  document.getElementById('progressBar').style.width = (1/7*100) + '%';
+</script>
+</body>
+</html>
